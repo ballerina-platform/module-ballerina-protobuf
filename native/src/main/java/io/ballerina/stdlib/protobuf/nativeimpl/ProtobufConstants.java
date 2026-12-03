@@ -73,6 +73,7 @@ public class ProtobufConstants {
     public static final String GOOGLE_PROTOBUF_STRUCT = "google.protobuf.Struct";
     public static final String GOOGLE_PROTOBUF_STRUCT_FIELDS = "google.protobuf.Struct.fields";
     public static final String GOOGLE_PROTOBUF_STRUCT_FIELDS_ENTRY_VALUE = "google.protobuf.Struct.FieldsEntry.value";
+    public static final String GOOGLE_PROTOBUF_VALUE = "google.protobuf.Value";
     public static final String GOOGLE_PROTOBUF_VALUE_LIST_VALUE = "google.protobuf.Value.list_value";
     public static final String GOOGLE_PROTOBUF_VALUE_STRUCT_VALUE = "google.protobuf.Value.struct_value";
     public static final String GOOGLE_PROTOBUF_LIST_VALUE_VALUES = "google.protobuf.ListValue.values";

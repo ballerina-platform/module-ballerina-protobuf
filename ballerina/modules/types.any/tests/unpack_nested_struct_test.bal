@@ -40,3 +40,18 @@ isolated function nestedStructData() returns map<[map<anydata>]> => {
         }
     ]
 };
+
+// Wire input whose Value sets struct_value and then a scalar member; the last member of the oneof wins.
+@test:Config {
+    dataProvider: replacedStructValueData
+}
+isolated function testUnpackValueReplacingStructValue(string content, map<anydata> expected) returns error? {
+    map<anydata> result = check unpack({typeUrl: "type.googleapis.com/google.protobuf.Struct", value: content});
+    test:assertEquals(result, expected);
+}
+
+isolated function replacedStructValueData() returns map<[string, map<anydata>]> => {
+    "number": ["0a100a0178120b2a0011000000000000f03f", {"x": 1.0}],
+    "string": ["0a0a0a017812052a001a0161", {"x": "a"}],
+    "boolean": ["0a090a017812042a002001", {"x": true}]
+};
