@@ -27,6 +27,8 @@ import io.ballerina.stdlib.protobuf.messages.BMessage;
 
 import java.io.IOException;
 
+import static io.ballerina.stdlib.protobuf.nativeimpl.ProtobufConstants.GOOGLE_PROTOBUF_VALUE;
+
 /**
  * Abstract deserializer class to deserialize the Protobuf messages.
  */
@@ -70,7 +72,10 @@ public abstract class AbstractDeserializer {
 
     public boolean isBMap() {
 
-        return bMessage.getContent() instanceof BMap;
+        // A google.protobuf.Value holds one member of its oneof, so a later member replaces a struct_value map
+        // rather than adding a field to it.
+        return bMessage.getContent() instanceof BMap && (fieldDescriptor == null ||
+                !GOOGLE_PROTOBUF_VALUE.equals(fieldDescriptor.getContainingType().getFullName()));
     }
 
     public boolean isBArray() {
