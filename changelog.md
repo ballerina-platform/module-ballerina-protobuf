@@ -3,14 +3,25 @@ This file contains all the notable changes done to the Ballerina Protobuf packag
 
 ## [Unreleased]
 
-### Changed
-- [Upgrade protobuf-java to 4.36.2 to remove `sun.misc.Unsafe` warnings on JDK 24+](https://github.com/ballerina-platform/ballerina-library/issues/9311)
-- [API docs updated](https://github.com/ballerina-platform/ballerina-standard-library/issues/3463)
+## [1.8.2] - 2026-12-08
 
 ### Fixed
-
 - [Fix `any:unpack` dropping nested maps and panicking on lists inside a `Struct`](https://github.com/ballerina-platform/ballerina-library/issues/9858)
+
+## [1.8.1] - 2026-10-16
+
+### Changed
+- [Upgrade protobuf-java to 4.36.2 to remove `sun.misc.Unsafe` warnings on JDK 24+](https://github.com/ballerina-platform/ballerina-library/issues/9311)
+
+## [1.6.1] - 2024-09-25
+
+### Fixed
 - [Address CVE-2024-7254 vulnerability](https://github.com/ballerina-platform/ballerina-library/issues/7013)
+
+## [1.3.2] - 2022-11-29
+
+### Changed
+- [API docs updated](https://github.com/ballerina-platform/ballerina-standard-library/issues/3463)
 
 ## [1.3.1] - 2022-10-06
 
